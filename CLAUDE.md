@@ -58,7 +58,7 @@ node scripts/sync-namagomi-refs.mjs   # namagomi-techo → refs 同期
 - 変更は依頼範囲に限定する（不要なリファクタや無関係ファイルの編集をしない）
 - コミット・ブランチ操作は明示されたときのみ
 - 画像生成は明示指示がない限り行わない
-- 画像生成を行う場合は、ワークスペース共通ルールの指定スクリプトに従う
+- 画像（サムネイル・インフォグラフィック）の作成は Codex に任せ、Codex の組み込み画像生成 `image_gen` で作る。Codex のリソースがないときだけ、ワークスペース共通ルールの指定スクリプト（Antigravity-nanobana。Gemini API）に従って作る（2026-11-27 ユーザー決定。`C:\Users\sasis\344blog\hq\.workspace\task\org\codex-imagegen.md`）
 
 ## 記事・調査の方針（たたき台）
 
