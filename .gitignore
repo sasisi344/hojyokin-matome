@@ -17,3 +17,12 @@ Thumbs.db
 
 # 外部リポジトリのローカル clone（refs 同期用）
 .workspace/refs/_vendor/
+
+# アクセス解析・収益計測の元データは HQ のローカル専用フォルダで管理する
+/.workspace/access-data/
+/.workspace/.task/access-data/
+/.workspace/_task/access-data/
+/.workspace/access-analyze/
+/.workspace/revenue-data/
+/.local/access-data/
+/.local/revenue-data/
