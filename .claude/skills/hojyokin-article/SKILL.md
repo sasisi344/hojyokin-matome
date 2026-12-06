@@ -7,4 +7,4 @@ description: 都道府県単位の補助金まとめ記事の作成・更新手�
 
 Cursor / Claude Code 共通 Skill の **Claude Code 用入口**です。作業開始時に正本を読み、手順に従ってください。
 
-**正本**: [`.agents/skills/hojyokin-article/SKILL.md`](../../.agents/skills/hojyokin-article/SKILL.md)
+**正本**: [`.agents/skills/hojyokin-article/SKILL.md`](../../../.agents/skills/hojyokin-article/SKILL.md)

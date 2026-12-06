@@ -7,4 +7,4 @@ description: 兄弟リポジトリ namagomi-techo の自治体マスタ・公式
 
 Cursor / Claude Code 共通 Skill の **Cursor 用入口**です。作業開始時に正本を読み、手順に従ってください。
 
-**正本**: [`.agents/skills/hojyokin-namagomi-refs/SKILL.md`](../../.agents/skills/hojyokin-namagomi-refs/SKILL.md)
+**正本**: [`.agents/skills/hojyokin-namagomi-refs/SKILL.md`](../../../.agents/skills/hojyokin-namagomi-refs/SKILL.md)

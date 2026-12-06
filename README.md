@@ -17,7 +17,7 @@
 ## リポジトリ方針
 
 - **GitHub**: https://github.com/sasisi344/hojyokin-matome
-- **344dev ルートから独立**した単独リポジトリとして運用（モノレポのサブフォルダではない）
+- **344blog ルートから独立**した単独リポジトリとして運用（モノレポのサブフォルダではない）
 - 兄弟サイト [namagomi-techo](https://github.com/sasisi344/namagomi-techo) の自治体・公式URL索引を参照ナレッジとして同期可能
 
 ## ディレクトリ構成

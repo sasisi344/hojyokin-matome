@@ -3,7 +3,7 @@
 **リポジトリ**: https://github.com/sasisi344/namagomi-techo  
 **テーマ**: 生ごみ処理機の助成金・補助金（自治体別）
 
-hojyokin-matome はルート（344dev）から**独立したリポジトリ**として運用する。ただし自治体の正規化（スラッグ・表示名）と公式 `.lg.jp` URL の調査ノウハウは、兄弟サイトの蓄積を**参照ナレッジ**として活用する。
+hojyokin-matome はルート（344blog）から**独立したリポジトリ**として運用する。ただし自治体の正規化（スラッグ・表示名）と公式 `.lg.jp` URL の調査ノウハウは、兄弟サイトの蓄積を**参照ナレッジ**として活用する。
 
 ## 何を借りるか
 
@@ -49,7 +49,7 @@ hojyokin-matome はルート（344dev）から**独立したリポジトリ**と
 同期スクリプトは次の順で namagomi-techo を探す。
 
 1. 環境変数 `NAMAGOMI_TECHO_PATH`
-2. `../namagomi-techo`（344dev 内の兄弟配置）
+2. `../namagomi-techo`（344blog 内の兄弟配置）
 3. `.workspace/refs/_vendor/namagomi-techo`（clone 先）
 
 実際に解決されたパスは `.workspace/refs/config.json` の `localPath` に記録される。

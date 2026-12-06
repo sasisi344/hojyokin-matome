@@ -16,7 +16,7 @@
 ローカルに [namagomi-techo](https://github.com/sasisi344/namagomi-techo) を clone したうえで:
 
 ```bash
-# 344dev 内で兄弟配置している場合（デフォルト ../namagomi-techo）
+# 344blog 内で兄弟配置している場合（デフォルト ../namagomi-techo）
 node scripts/sync-namagomi-refs.mjs
 
 # パスを明示する場合
