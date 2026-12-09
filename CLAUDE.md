@@ -1,83 +1,61 @@
 # hojyokin-matome（補助金まとめ）
 
-## アクセス解析・収益改善
-
-アクセス解析・収益改善の取得、判断、効果測定は HQ が担当する。サイト側は HQ の指示書に沿ってリライト・改修を実行し、変更箇所・確認結果・公開日と URL を返す。アクセスや収益の元データ、分析レポート、施策の判断資料は HQ に保管する。
-
 ## 概要
 
-一般家庭向けの補助金・助成金を調査し、市区町村のQFO記事と都道府県の一覧で案内するプロジェクト。実際に申請できる地域と、読者の次の判断が分かる記事を重視する。ページ構成は [`.workspace/設計図.md`](.workspace/設計図.md) を参照する。
+一般家庭向けの自治体補助金を、1 行政区 × 1 補助金セグメントで調べて記録し、「補助金ある？ない？」に答える記事の材料にするプロジェクト。公開先は生ごみ手帖のドメイン（ジモトの補助金手帖。方針 A、2026-12-10 確定）。ページ構成と調査の決まりは [`.workspace/設計図.md`](.workspace/設計図.md)、扱うセグメントと優先順は [`.workspace/補助金ネタ.md`](.workspace/補助金ネタ.md)。
 
-## Cursor / Claude Code 共通運用
+## ルールの置き方（2026-12-10 ユーザー決定）
 
-本プロジェクトは **Cursor** と **Claude Code** を併用する。どちらに依頼しても同じルール・Skill で対処できるよう、正本を `.agents/` に集約している。
+- **Claude Code が主**。ルールの正本は `CLAUDE.md` と `.claude/skills/` だけに置く。Cursor のルールは使わない。
+- **フォルダごとに `CLAUDE.md` を置き、そのフォルダの作業はそこで個別に決める**。本書は全体の決まりだけを書き、フォルダの決まりと食い違うときは、そのフォルダの `CLAUDE.md` を優先する。
+- **Codex** はルートの [`AGENTS.md`](AGENTS.md) から、本書・フォルダの `CLAUDE.md`・`.claude/skills/` を読む。`AGENTS.md` にはルールを書かず、読む順だけを書く。食い違うときは `CLAUDE.md` を正とし、`AGENTS.md` を直す。
+- 本書は150行まで（ワークスペース共通の決まり）。
 
-### 優先順位
+| フォルダ | 決まり |
+|---|---|
+| `.claude/skills/` | スキルの正本。一覧と追加手順は [README](.claude/skills/README.md) |
+| `.workspace/` | 設計・調査素材 → [`.workspace/CLAUDE.md`](.workspace/CLAUDE.md) |
+| `.workspace/research/` | テーマ調査のプロンプトと出力 → [CLAUDE.md](.workspace/research/CLAUDE.md) |
+| `.workspace/data-set/` | 自治体別の調査データ → [CLAUDE.md](.workspace/data-set/CLAUDE.md) |
+| `.workspace/refs/` | namagomi-techo からの参照ナレッジ → [CLAUDE.md](.workspace/refs/CLAUDE.md) |
+| `.workspace/codex/` | Codex の指示・下書き・報告 → [CLAUDE.md](.workspace/codex/CLAUDE.md) |
+| `scripts/` | 同期・保存のスクリプト → [CLAUDE.md](scripts/CLAUDE.md) |
 
-本リポジトリは **344blog ルートから独立**して運用する。
+## スキル
 
-1. 本書（`CLAUDE.md`）
-2. `.cursor/rules/`（Cursor は自動適用。Claude セッションでも同等ルールを適用）
-3. **`.agents/skills/`** — Skill の正本
-4. 各ツールの入口（正本へ誘導）
-   - Cursor: `.cursor/skills/`
-   - Claude Code: `.claude/skills/`
-5. ユーザー: `~/.claude/settings.json`
-6. （ローカルで 344blog モノレポ内に置いている場合のみ参考）`C:\Users\sasis\344blog\CLAUDE.md`
+| 作業 | 開くもの |
+|---|---|
+| 記事の作成・更新 | `.claude/skills/hojyokin-article/SKILL.md` |
+| 調査（共通） | `.claude/skills/hojyokin-research/SKILL.md` |
+| テーマ別の調査 | [調査セグメント一覧](.claude/skills/README.md#調査セグメント) |
+| 自治体マスタ・公式URL参照（namagomi-techo） | `.claude/skills/hojyokin-namagomi-refs/SKILL.md` |
 
-### Skill への導線
+## アクセス解析・収益改善
 
-| 作業 | 正本（両ツール共通） |
-|------|----------------------|
-| 補助金の調査・DeepResearch | `.agents/skills/hojyokin-research/SKILL.md` |
-| 市区町村記事・都道府県一覧の執筆 | `.agents/skills/hojyokin-article/SKILL.md` |
-| テーマ別の調査 | [調査セグメント一覧](.agents/README.md#調査セグメント) |
-| 自治体マスタ・公式URL参照（namagomi-techo） | `.agents/skills/hojyokin-namagomi-refs/SKILL.md` |
+取得・判断・効果測定は HQ が担当する。サイト側は HQ の指示書に沿って実行し、変更箇所・確認結果・公開日と URL を返す。元データ・分析レポート・判断資料は HQ に保管する。
 
-入口の一覧・更新ルール: [`.agents/README.md`](.agents/README.md)
+## 調査と記事の大きな決まり
+
+- 事実の根拠は市町村の公式サイト（`*.lg.jp`、`city.` `town.` `vill.`）と、政府・都道府県の公式。キュレーション・個人ブログ・業者のページは手がかりにだけ使う。
+- 調査は2段階（一覧で有無 → 個別ページで対象を確定）。「ない」はユーザーが手で確かめてから断定する。
+- 制度ありの記事は行政の数字・申請方法・おすすめの製品や対応。制度なしの記事は、同じ行政区で補助のある別セグメントへ内部リンクする。
 
 ## 技術（未定）
 
-サイト本体のフレームワーク・パッケージマネージャは未選定。決まり次第、本セクションと `README.md` を更新する。
+サイト本体のフレームワークは未選定（公開は生ごみ手帖側）。決まったら本節と `README.md` を更新する。
 
 ## よく使うコマンド
 
 ```bash
 node scripts/sync-namagomi-refs.mjs   # namagomi-techo → refs 同期
+node scripts/research-dataset.mjs init  # 自治体別データのフォルダを作る
 ```
-
-## 外部参照ナレッジ（namagomi-techo）
-
-自治体のスラッグ・名称・`.lg.jp` 公式URLの索引は [namagomi-techo](https://github.com/sasisi344/namagomi-techo) から同期する。
-
-- ガイド: `.workspace/refs/namagomi-techo.md`
-- 索引: `.workspace/refs/municipalities-index.json`（約1,000自治体）
-- 都道府県マスタ: `.workspace/refs/pref-slugs.json`
-- 同期: `node scripts/sync-namagomi-refs.mjs`
-
-**注意**: 索引の `officialUrl` は生ごみ処理機補助金のページ。hojyokin-matome の制度事実としてそのまま流用せず、ドメイン・自治体正規化の参照に限定する。
 
 ## 作業上の注意
 
-- `.workspace/` は設計メモ・調査素材用。アプリ本体のソースと混同しない
-- 変更は依頼範囲に限定する（不要なリファクタや無関係ファイルの編集をしない）
-- コミット・ブランチ操作は明示されたときのみ
-- 記事に画像生成プロンプトを書いた段階で生成してよい（2026-11-06 ユーザー決定。全サイト共通）
-- 画像生成を行う場合は、ワークスペース共通ルールの指定スクリプトに従う
-
-## 記事・調査の方針（たたき台）
-
-以下は `.workspace/設計図.md` と `.workspace/research/README.md` に基づく初期方針。詳細ルールは `.cursor/rules/` および各 Skill に分離する。
-
-- 制度がある場合は市区町村×テーマの記事を作る。県一覧は市区町村を探す入口とする。制度なしの案内は同じ自治体で使える関連制度につなぐ。
-- 読者の判断が変わる地域固有の条件、申請順序、自己負担の比較を記事に反映する。
-- **ソースの信頼度**: 公式（go.jp / 自治体）を事実の主軸とし、ブログ・SNSは感想セグメントに限定
-
-## 未整備（TODO）
-
-- [ ] サイト技術スタックの確定
-- [ ] 記事テンプレート・フロントマター規約
-- [ ] ビルド・チェック用 npm スクリプト
+- 変更は依頼範囲に限定する。無関係なリファクタはしない
+- コミット・ブランチ操作は明示されたときのみ（344blog の自動デプロイ規則の対象外。deploy はない）
+- 記事に画像生成プロンプトを書いた段階で生成してよい（2026-11-06 ユーザー決定。全サイト共通）。作り方はワークスペース共通ルールに従う
 
 ## SNS原稿とMuse（2026-12-06）
 

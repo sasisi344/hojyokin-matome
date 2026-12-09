@@ -25,49 +25,33 @@
 ```
 hojyokin-matome/
 ├── README.md                 # 本ファイル（プロジェクトの入口）
-├── CLAUDE.md                 # Cursor / Claude Code 共通のプロジェクト指示
-├── .agents/
-│   └── skills/               # Skill 正本（両ツール共通）
+├── CLAUDE.md                 # プロジェクト全体のルール（正本）
+├── AGENTS.md                 # Codex 向け。CLAUDE.md とスキルを読む順だけを書く
 ├── .claude/
-│   └── skills/               # Claude Code 用入口（正本へ誘導）
-├── scripts/
-│   └── sync-namagomi-refs.mjs  # namagomi-techo → refs 同期
-├── .cursor/
-│   ├── rules/                # Cursor ルール（Claude でも同等適用）
-│   └── skills/               # Cursor 用入口（正本へ誘導）
-└── .workspace/               # 設計メモ・リサーチ用（アプリ本体とは分離）
+│   └── skills/               # スキルの正本
+├── scripts/                  # 同期・保存のスクリプト（CLAUDE.md あり）
+└── .workspace/               # 設計メモ・調査素材（フォルダごとに CLAUDE.md）
     ├── 設計図.md
     ├── 補助金ネタ.md
-    ├── refs/                 # 外部リポジトリ由来の参照ナレッジ
-    │   ├── municipalities-index.json
-    │   └── pref-slugs.json
-    └── research/             # DeepResearch 用プロンプト・出力先
-        ├── README.md
-        ├── prompts/
-        └── output/
+    ├── refs/                 # namagomi-techo 由来の参照ナレッジ
+    ├── research/             # テーマ調査のプロンプト・出力
+    ├── data-set/             # 自治体別の調査データ
+    └── codex/                # Codex の指示・下書き・報告
 ```
 
-サイト本体（Astro 等）のソースは、技術選定後にルート直下へ追加する想定です。
+## AI 運用（Claude Code が主、Codex も参照）
 
-## AI 運用（Cursor + Claude Code）
+- ルールの正本は `CLAUDE.md` と `.claude/skills/`。フォルダごとの決まりは各フォルダの `CLAUDE.md` に書き、そのフォルダの作業ではそちらを優先する。
+- Codex は `AGENTS.md` から同じルールを読む。Cursor のルールは使わない（2026-12-10）。
 
-このプロジェクトは **Cursor** と **Claude Code** を併用します。どちらに依頼しても同じルール・Skill で対処できます。
-
-1. `CLAUDE.md` および `.cursor/rules/`
-2. `.agents/skills/`（Skill 正本）
-3. `.cursor/skills/` / `.claude/skills/`（各ツールの入口）
-4. ユーザー設定: `~/.claude/settings.json`
-
-詳細: [.agents/README.md](.agents/README.md)
-
-### Skill 一覧（正本）
+### スキル一覧
 
 | Skill | 用途 |
 |-------|------|
-| [hojyokin-research](.agents/skills/hojyokin-research/SKILL.md) | 補助金の DeepResearch・制度調査 |
-| [hojyokin-article](.agents/skills/hojyokin-article/SKILL.md) | 市区町村のQFO記事と県一覧の構成・執筆・更新 |
-| [調査セグメント一覧](.agents/README.md#調査セグメント) | エアコン補助金などのテーマ別スキルと追加手順 |
-| [hojyokin-namagomi-refs](.agents/skills/hojyokin-namagomi-refs/SKILL.md) | namagomi-techo の自治体・公式URL参照 |
+| [hojyokin-research](.claude/skills/hojyokin-research/SKILL.md) | 補助金の制度調査（共通） |
+| [hojyokin-article](.claude/skills/hojyokin-article/SKILL.md) | 行政区 × セグメントの記事と県一覧の執筆・更新 |
+| [調査セグメント一覧](.claude/skills/README.md#調査セグメント) | エアコン補助金などのテーマ別スキルと追加手順 |
+| [hojyokin-namagomi-refs](.claude/skills/hojyokin-namagomi-refs/SKILL.md) | namagomi-techo の自治体・公式URL参照 |
 
 ### namagomi-techo 参照ナレッジ
 
@@ -83,14 +67,13 @@ node scripts/sync-namagomi-refs.mjs
 
 | ファイル | 内容 |
 |----------|------|
-| [.workspace/設計図.md](.workspace/設計図.md) | 市区町村記事、県一覧、内部リンクの方針 |
-| [.workspace/補助金ネタ.md](.workspace/補助金ネタ.md) | 調査テーマのメモ |
+| [.workspace/設計図.md](.workspace/設計図.md) | ページ構成・調査とデータの決まり（2026-12-10 確定） |
+| [.workspace/補助金ネタ.md](.workspace/補助金ネタ.md) | 扱うセグメントと優先順 |
 | [.workspace/research/README.md](.workspace/research/README.md) | DeepResearch の出力形式・信頼度ルール |
 
-## 調査テーマ（初期）
+## 調査セグメント
 
-- 防犯グッズ（防犯カメラ、防犯砂利など）
-- 宅配ボックス
+静岡県パイロットで、生ごみ処理機・省エネ4つ（エアコン・LED照明・給湯器・冷蔵庫）・家具の転倒防止・自転車ヘルメットを扱う。一覧と優先順は [補助金ネタ](.workspace/補助金ネタ.md)。
 
 ## ライセンス
 
