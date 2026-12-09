@@ -1,0 +1,149 @@
+{
+  "checkedOn": "2026-12-09",
+  "status": "confirmed",
+  "fiscalYear": 2026,
+  "programName": "浜松市家庭用省エネエアコン導入支援事業費補助金",
+  "sourceUrls": [
+    "https://www.city.hamamatsu.shizuoka.jp/shin-ene/hojokin/eirconhojo.html",
+    "https://sigma-jp.co.jp/landing/hamamatsu-aircon/"
+  ],
+  "notes": "市の案内は受付期間内で、終了告知は確認できなかった。専用サイトの残予算は動的表示で数値未取得。制度の存在とリアルタイムの受付可否を分けて記録。",
+  "applicationRounds": [
+    {
+      "round": 1,
+      "scheduledFrom": "2026-10-01",
+      "scheduledTo": "2027-01-31",
+      "status": "scheduled-window-no-close-notice",
+      "selection": "予算上限まで。上限を超えた日の申請は按分",
+      "purchaseFrom": "2026-04-01",
+      "purchaseTo": "2027-01-31",
+      "installTo": "2027-01-31"
+    }
+  ],
+  "eligibility": {
+    "housing": "自己居住の持ち家。分譲マンション可。",
+    "purchase": "市内店舗または市内電気工事店。通販対象外。",
+    "equipment": "壁掛け型で2027年度目標の省エネ基準達成率100%以上。",
+    "sequence": "購入・設置後に申請。",
+    "limitPerHousehold": 1
+  },
+  "benefit": {
+    "currency": "JPY",
+    "amounts": [
+      {
+        "coolingCapacity": "2.5kW未満",
+        "amount": 15000
+      },
+      {
+        "coolingCapacity": "2.5kW以上",
+        "amount": 30000
+      }
+    ],
+    "notes": "定額。予算超過日の申請は按分。"
+  },
+  "announcements": [
+    {
+      "type": "Notice",
+      "round": 1,
+      "summary": "市が案内する申請期間は2026年10月1日から2027年1月31日まで。",
+      "sourceUrl": "https://www.city.hamamatsu.shizuoka.jp/shin-ene/hojokin/eirconhojo.html",
+      "section": "受付期間及び受付時間",
+      "emphasis": [
+        "red",
+        "bold"
+      ],
+      "dates": {
+        "scheduledFrom": "2026-10-01",
+        "scheduledTo": "2027-01-31"
+      }
+    },
+    {
+      "type": "Caution",
+      "round": 1,
+      "summary": "予算を使い切った場合は申請期間内でも受付が終了する。",
+      "sourceUrl": "https://www.city.hamamatsu.shizuoka.jp/shin-ene/hojokin/eirconhojo.html",
+      "section": "受付期間及び受付時間",
+      "emphasis": [
+        "red",
+        "bold"
+      ]
+    },
+    {
+      "type": "Caution",
+      "round": 1,
+      "summary": "申請はエアコンを設置した後に行う。",
+      "sourceUrl": "https://www.city.hamamatsu.shizuoka.jp/shin-ene/hojokin/eirconhojo.html",
+      "section": "受付期間及び受付時間",
+      "emphasis": []
+    }
+  ],
+  "searchChecks": {
+    "provider": "web search tool",
+    "rankDefinition": "検索ツールが返したWeb結果の表示順",
+    "main": {
+      "query": "静岡県 浜松市 省エネエアコン",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.city.hamamatsu.shizuoka.jp/shin-ene/hojokin/eirconhojo.html",
+          "publisherType": "municipal"
+        },
+        {
+          "rank": 2,
+          "url": "https://sigma-jp.co.jp/landing/hamamatsu-aircon/",
+          "publisherType": "delegated"
+        },
+        {
+          "rank": 3,
+          "url": "https://www.city.hamamatsu.shizuoka.jp/documents/176059/2404.pdf#page=1",
+          "publisherType": "municipal"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.hccca-co2zero.org/info",
+          "publisherType": "related-organization"
+        },
+        {
+          "rank": 5,
+          "url": "https://sigma-jp.co.jp/landing/hamamatsu-aircon/faq/index.shtml",
+          "publisherType": "delegated"
+        }
+      ]
+    },
+    "withQuestion": {
+      "query": "静岡県 浜松市 省エネエアコン ある？",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.city.hamamatsu.shizuoka.jp/shin-ene/hojokin/eirconhojo.html",
+          "publisherType": "municipal"
+        },
+        {
+          "rank": 2,
+          "url": "https://www.hccca-co2zero.org/info",
+          "publisherType": "related-organization"
+        },
+        {
+          "rank": 3,
+          "url": "https://sigma-jp.co.jp/landing/hamamatsu-aircon/",
+          "publisherType": "delegated"
+        },
+        {
+          "rank": 4,
+          "url": "https://sigma-jp.co.jp/landing/hamamatsu-aircon/faq/index.shtml",
+          "publisherType": "delegated"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.city.hamamatsu.shizuoka.jp/documents/176059/2404.pdf#page=1",
+          "publisherType": "municipal"
+        }
+      ]
+    },
+    "officialDomainRetry": "not-needed",
+    "excludedHosts": []
+  },
+  "prefSlug": "shizuoka",
+  "municipality": "浜松市",
+  "topic": "energy-saving-air-conditioner"
+}

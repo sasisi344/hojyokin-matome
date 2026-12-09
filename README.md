@@ -1,11 +1,11 @@
 # hojyokin-matome（補助金まとめ）
 
-ニッチな補助金・助成金を調査し、都道府県単位でまとめた記事として公開するプロジェクトです。生ごみ手帖（namagomi-techo）で得た知見を活かしつつ、**独自性**と**AdSense 向けの記事設計**を重視します。
+一般家庭向けの補助金・助成金を調査し、市区町村の個別記事と都道府県の一覧で案内するプロジェクトです。生ごみ手帖（namagomi-techo）で得た知見を活かし、地域ごとに申請できる条件と次に取れる行動を整理します。
 
 ## 目的
 
 - 全国でも珍しい・話題になりやすい補助金を発掘する
-- 都道府県ごとに1記事でまとめ、自治体別の量産記事によるスパム判定リスクを避ける
+- 制度があるテーマは市区町村ごとに詳しく案内し、県一覧で実施状況を探せるようにする
 - 公式ソースを軸にした信頼できる制度情報と、利用者の声を分離して整理する
 
 ## 想定ユーザー
@@ -65,7 +65,8 @@ hojyokin-matome/
 | Skill | 用途 |
 |-------|------|
 | [hojyokin-research](.agents/skills/hojyokin-research/SKILL.md) | 補助金の DeepResearch・制度調査 |
-| [hojyokin-article](.agents/skills/hojyokin-article/SKILL.md) | 都道府県まとめ記事の執筆・更新 |
+| [hojyokin-article](.agents/skills/hojyokin-article/SKILL.md) | 市区町村のQFO記事と県一覧の構成・執筆・更新 |
+| [調査セグメント一覧](.agents/README.md#調査セグメント) | エアコン補助金などのテーマ別スキルと追加手順 |
 | [hojyokin-namagomi-refs](.agents/skills/hojyokin-namagomi-refs/SKILL.md) | namagomi-techo の自治体・公式URL参照 |
 
 ### namagomi-techo 参照ナレッジ
@@ -82,7 +83,7 @@ node scripts/sync-namagomi-refs.mjs
 
 | ファイル | 内容 |
 |----------|------|
-| [.workspace/設計図.md](.workspace/設計図.md) | サイト設計の方針（都道府県1記事・独自性など） |
+| [.workspace/設計図.md](.workspace/設計図.md) | 市区町村記事、県一覧、内部リンクの方針 |
 | [.workspace/補助金ネタ.md](.workspace/補助金ネタ.md) | 調査テーマのメモ |
 | [.workspace/research/README.md](.workspace/research/README.md) | DeepResearch の出力形式・信頼度ルール |
 

@@ -20,4 +20,4 @@ alwaysApply: false
 
 ## 出力配置
 
-`output/{テーマ}/` に `00-executive-summary.md` 〜 `sources/` を所定名で配置する。詳細は Skill 正本を参照。
+自治体別の記録は `.workspace/data-set/` に保存する。テーマ単位の横断レポートは `output/{テーマ}/` の所定ファイルを使う。テーマ専用スキルは [調査セグメント一覧](../../.agents/README.md#調査セグメント) から選ぶ。

@@ -2,7 +2,7 @@
 
 ## 概要
 
-ニッチな補助金・助成金を調査し、都道府県単位でまとめた記事として提供するプロジェクト。自治体ごとの量産記事ではなく、**都道府県1記事**と**独自性**を重視する（詳細は `.workspace/設計図.md`）。
+一般家庭向けの補助金・助成金を調査し、市区町村のQFO記事と都道府県の一覧で案内するプロジェクト。実際に申請できる地域と、読者の次の判断が分かる記事を重視する。ページ構成は [`.workspace/設計図.md`](.workspace/設計図.md) を参照する。
 
 ## Cursor / Claude Code 共通運用
 
@@ -26,7 +26,8 @@
 | 作業 | 正本（両ツール共通） |
 |------|----------------------|
 | 補助金の調査・DeepResearch | `.agents/skills/hojyokin-research/SKILL.md` |
-| 都道府県まとめ記事の執筆 | `.agents/skills/hojyokin-article/SKILL.md` |
+| 市区町村記事・都道府県一覧の執筆 | `.agents/skills/hojyokin-article/SKILL.md` |
+| テーマ別の調査 | [調査セグメント一覧](.agents/README.md#調査セグメント) |
 | 自治体マスタ・公式URL参照（namagomi-techo） | `.agents/skills/hojyokin-namagomi-refs/SKILL.md` |
 
 入口の一覧・更新ルール: [`.agents/README.md`](.agents/README.md)
@@ -64,8 +65,8 @@ node scripts/sync-namagomi-refs.mjs   # namagomi-techo → refs 同期
 
 以下は `.workspace/設計図.md` と `.workspace/research/README.md` に基づく初期方針。詳細ルールは `.cursor/rules/` および各 Skill に分離する。
 
-- **記事単位**: 都道府県ごとに1記事（自治体別の個別記事は量産しない）
-- **独自性**: 希少性・導入時期・利用者の声など、横断的な切り口を記事の価値にする
+- 制度がある場合は市区町村×テーマの記事を作る。県一覧は市区町村を探す入口とする。制度なしの案内は同じ自治体で使える関連制度につなぐ。
+- 読者の判断が変わる地域固有の条件、申請順序、自己負担の比較を記事に反映する。
 - **ソースの信頼度**: 公式（go.jp / 自治体）を事実の主軸とし、ブログ・SNSは感想セグメントに限定
 
 ## 未整備（TODO）

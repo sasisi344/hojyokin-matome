@@ -25,13 +25,14 @@ alwaysApply: true
 | 作業 | 正本 |
 |------|------|
 | 補助金の調査・DeepResearch | [`.agents/skills/hojyokin-research/SKILL.md`](.agents/skills/hojyokin-research/SKILL.md) |
-| 都道府県まとめ記事の執筆 | [`.agents/skills/hojyokin-article/SKILL.md`](.agents/skills/hojyokin-article/SKILL.md) |
+| 市区町村記事・都道府県一覧の執筆 | [`.agents/skills/hojyokin-article/SKILL.md`](../../.agents/skills/hojyokin-article/SKILL.md) |
+| テーマ別の調査 | [調査セグメント一覧](../../.agents/README.md#調査セグメント) |
 | 自治体マスタ・公式URL参照 | [`.agents/skills/hojyokin-namagomi-refs/SKILL.md`](.agents/skills/hojyokin-namagomi-refs/SKILL.md) |
 
 ## 記事・調査の方針
 
-- **記事単位**: 都道府県ごとに1記事（自治体別の量産記事は作らない）
-- **独自性**: 希少性・導入時期・利用者の声など横断的な切り口を重視
+- 制度がある場合は市区町村×テーマの記事を作る。県一覧は市区町村を探す入口とする。制度なしの案内は同じ自治体で使える関連制度につなぐ。
+- 読者の判断が変わる地域固有の条件、申請順序、自己負担の比較を記事に反映する。
 - **ソースの信頼度**: 公式（go.jp / 自治体）を事実の主軸とし、ブログ・SNSは感想セグメントに限定
 
 ## namagomi-techo 参照

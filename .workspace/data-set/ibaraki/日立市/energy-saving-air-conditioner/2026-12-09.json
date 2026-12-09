@@ -1,0 +1,120 @@
+{
+  "checkedOn": "2026-12-09",
+  "status": "confirmed",
+  "fiscalYear": 2026,
+  "programName": "日立市省エネ家電導入促進事業補助金",
+  "sourceUrls": [
+    "https://www.city.hitachi.lg.jp/machizukuri_kankyo/hojokin_joseikin/1016006.html"
+  ],
+  "notes": "予算到達のため9月24日で受付終了。検索に出たwww-sourceホストの候補と市の正規ページがあり、終了告知は正規ページから確認した。",
+  "applicationRounds": [
+    {
+      "round": 1,
+      "scheduledFrom": "2026-05-20",
+      "scheduledTo": "2026-10-28",
+      "closedOn": "2026-09-24",
+      "status": "closed",
+      "selection": "予算到達で終了",
+      "purchaseFrom": "2026-04-01",
+      "purchaseTo": "2026-10-28",
+      "installTo": "2026-10-28"
+    }
+  ],
+  "eligibility": {
+    "housing": "自己居住の市内住宅。市公式FAQに賃貸で使用中の機器の買い替え可の例あり。",
+    "purchase": "市内店舗に限る。買い替えは旧機器のリサイクルが必要。新規・追加購入の対象は要件を満たす高齢者世帯。",
+    "equipment": "壁掛け型エアコンは2027年度目標の省エネ基準達成率87%以上。制度全体は冷蔵庫にも対応。",
+    "sequence": "購入・設置後に申請。",
+    "limitPerHousehold": 1
+  },
+  "benefit": {
+    "currency": "JPY",
+    "cap": 30000,
+    "notes": "対象購入費が上限未満ならその額まで。千円未満切り捨て。"
+  },
+  "announcements": [
+    {
+      "type": "Notice",
+      "round": 1,
+      "summary": "予算額に達し、予定締切より早い2026年9月24日で申請受付を終了した。",
+      "sourceUrl": "https://www.city.hitachi.lg.jp/machizukuri_kankyo/hojokin_joseikin/1016006.html",
+      "section": "申請受付終了のお知らせ",
+      "emphasis": [
+        "red",
+        "bold"
+      ],
+      "dates": {
+        "closedOn": "2026-09-24"
+      }
+    }
+  ],
+  "searchChecks": {
+    "provider": "web search tool",
+    "rankDefinition": "検索ツールが返したWeb結果の表示順",
+    "main": {
+      "query": "茨城県 日立市 省エネエアコン",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.city.hitachi.lg.jp/machizukuri_kankyo/hojokin_joseikin/1016006.html",
+          "publisherType": "municipal"
+        },
+        {
+          "rank": 2,
+          "url": "https://www-source.city.hitachi.lg.jp/kurashi_tetsuzuki/1017262/1017427/1017267/1019483.html",
+          "publisherType": "municipal"
+        },
+        {
+          "rank": 3,
+          "url": "https://www-source.city.hitachi.lg.jp/machizukuri_kankyo/hojokin_joseikin/1016006.html",
+          "publisherType": "municipal"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.city.hitachi.lg.jp/mayor/1019481/1019632/index.html",
+          "publisherType": "municipal"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.hojokin-chizu.com/programs/hitachi-shoene-kaden-r8",
+          "publisherType": "curation"
+        }
+      ]
+    },
+    "withQuestion": {
+      "query": "茨城県 日立市 省エネエアコン ある？",
+      "results": [
+        {
+          "rank": 1,
+          "url": "https://www.city.hitachi.lg.jp/machizukuri_kankyo/hojokin_joseikin/1016006.html",
+          "publisherType": "municipal"
+        },
+        {
+          "rank": 2,
+          "url": "https://www-source.city.hitachi.lg.jp/kurashi_tetsuzuki/1017262/1017427/1017267/1019483.html",
+          "publisherType": "municipal"
+        },
+        {
+          "rank": 3,
+          "url": "https://www-source.city.hitachi.lg.jp/machizukuri_kankyo/hojokin_joseikin/1016006.html",
+          "publisherType": "municipal"
+        },
+        {
+          "rank": 4,
+          "url": "https://www.hojokin-chizu.com/programs/hitachi-shoene-kaden-r8",
+          "publisherType": "curation"
+        },
+        {
+          "rank": 5,
+          "url": "https://www.hitachi-omisenavi.jp/store_info.asp?uid=279340",
+          "publisherType": "retailer"
+        }
+      ]
+    },
+    "officialDomainRetry": "not-needed",
+    "excludedHosts": []
+  },
+  "prefSlug": "ibaraki",
+  "municipality": "日立市",
+  "topic": "energy-saving-air-conditioner"
+}
